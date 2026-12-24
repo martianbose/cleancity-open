@@ -21,6 +21,20 @@ Most reporting tools fail because they ask too much of residents up front. Clean
 - **Phase 2 — Rivers & Canals:** Support for `LineString` and `Polygon` geometries to track dumping zones, blockages, and cleanup drives.
 - **Phase 3 — Underground Water Pipes:** Asset layers and maintenance tracking for leaks, pressure drops, and municipal sync.
 
+## System Architecture
+
+```mermaid
+flowchart LR
+    W[Leaflet Web Map] --> R[Rate Limiter]
+    T[Telegram Bot] --> R
+    R --> D[25m Duplicate Check]
+    R --> M[EXIF Strip to WebP]
+    D --> DB[(PostGIS)]
+    M --> FS[(Uploads)]
+    DB --> MAP[Live Map]
+    DB --> GAP[Gap Mapping]
+```
+
 ## Repository Structure
 
 - `schemas/v1/` — Standardized GeoJSON JSON Schema & mock examples
