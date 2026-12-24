@@ -8,6 +8,7 @@ Most reporting tools fail because they ask too much of residents up front. Clean
 
 ## What Is Being Delivered in v1.0
 
+- **Public Toilet Audits & Gap Mapping:** Log conditions at existing restrooms (cleanliness, water, lighting, accessibility) and flag underserved areas (`category: "missing_toilet"`) so local authorities can prioritize building new toilets where footfall demands them.
 - **Standardized GeoJSON Schema (`schemas/v1/report.schema.json`):** A documented data contract for sanitation and utility reports, complete with sample records (`schemas/v1/examples/sample_reports.geojson`) so municipalities, researchers, and contributors can integrate without custom glue code.
 - **Zero-Friction Reporting Channels:** Support for anonymous web map submissions and a Telegram webhook endpoint so citizens can log issues in seconds without creating an account.
 - **Spam & Duplicate Triage:** Built-in rate limiting using daily-salted SHA-256 hashes (no raw IP or chat-ID storage) plus a 25-meter proximity check and community confirmation flow (`reported` -> `verified` -> `in_progress` -> `resolved`).
