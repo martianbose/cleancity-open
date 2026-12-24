@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>CleanCity Open v1.0 Map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>body{margin:0;font-family:system-ui,sans-serif;display:flex;flex-direction:column;height:100vh}header{padding:10px 16px;background:#0f172a;color:#fff}#map{flex:1}.panel{padding:10px 16px;background:#f8fafc;display:flex;gap:8px}</style>
+</head>
+<body>
+  <header><strong>CleanCity Open v1.0</strong> — Anonymous Drainage &amp; Public Toilet Map</header>
+  <div id="map"></div>
+  <form id="report-form" class="panel">
+    <select id="module"><option value="drainage">Drainage</option><option value="public_toilet">Public Toilet</option></select>
+    <input id="category" value="blocked_drain" required />
+    <select id="severity"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option><option value="critical">Critical</option></select>
+    <input id="description" placeholder="Short description" />
+    <button type="submit">Submit Pin</button>
+  </form>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const map = L.map("map").setView([22.5726, 88.3639], 13);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap" }).addTo(map);
+    const layer = L.geoJSON().addTo(map);
+    fetch("../../schemas/v1/examples/sample_reports.geojson").then(r => r.json()).then(d => layer.addData(d));
+    document.getElementById("report-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const c = map.getCenter();
+      const body = new URLSearchParams({ module: module.value, category: category.value, severity: severity.value, lon: String(c.lng), lat: String(c.lat), description: description.value, source: "web_anonymous" });
+      const res = await fetch("http://localhost:8000/api/v1/reports", { method: "POST", body });
+      if (res.ok) { layer.addData(await res.json()); description.value = ""; }
+    });
+  </script>
+</body>
+</html>
