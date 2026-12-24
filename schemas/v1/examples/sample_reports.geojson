@@ -1,0 +1,68 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "rep_20261224_001",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3639,
+          22.5726
+        ]
+      },
+      "properties": {
+        "schema_version": "1.0.0",
+        "module": "drainage",
+        "category": "blocked_drain",
+        "severity": "high",
+        "status": "reported",
+        "description": "Stormwater grate clogged after rain; water pooling across left lane.",
+        "media_url": null,
+        "media_exif_stripped": true,
+        "duplicate_cluster_id": null,
+        "source": "web_anonymous",
+        "confirmations": 3,
+        "created_at": "2026-12-24T09:05:00Z",
+        "updated_at": "2026-12-24T09:05:00Z",
+        "metadata": {
+          "water_depth_cm": 15,
+          "traffic_impact": true
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "rep_20261224_002",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.351,
+          22.5626
+        ]
+      },
+      "properties": {
+        "schema_version": "1.0.0",
+        "module": "public_toilet",
+        "category": "no_water",
+        "severity": "medium",
+        "status": "verified",
+        "description": "Overhead tank empty; handwashing taps dry.",
+        "media_url": null,
+        "media_exif_stripped": true,
+        "duplicate_cluster_id": null,
+        "source": "telegram_bot",
+        "confirmations": 2,
+        "created_at": "2026-12-24T08:30:00Z",
+        "updated_at": "2026-12-24T08:45:00Z",
+        "metadata": {
+          "cleanliness_rating": 2,
+          "has_water": false,
+          "has_lighting": true,
+          "wheelchair_accessible": false,
+          "fee_required": false
+        }
+      }
+    }
+  ]
+}
